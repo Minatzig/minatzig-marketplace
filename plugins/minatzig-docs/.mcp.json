@@ -2,7 +2,7 @@
   "mcpServers": {
     "minatzig": {
       "type": "http",
-      "url": "https://minatzig-server-preview.onrender.com/mcp"
+      "url": "https://api-preview.minatzig.com/mcp"
     }
   }
 }

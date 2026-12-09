@@ -53,7 +53,7 @@ Decide the audience from what the person said and what the content is. Ask only 
 
 Call `list_products`. Every document belongs to one product and to one or more of its versions.
 - If the person named the product, match it against the list. If more than one could fit, or none does, ask.
-- Version: send either `productVersionIds` (specific versions from `list_products`) or `useCurrentVersion: true`, never both. When the person says "from version X onwards", select X and every newer version. If they say nothing, propose the current version (`isCurrent`) and confirm it.
+- Version: when the product has two or more versions, never assume one. List them from `list_products`, oldest to newest, marking the current one (`isCurrent`), and ask "¿A partir de qué versión aplica?". The answer "from X onwards" selects X and every newer version. When the product has a single version, use it without asking; it shows by name on the summary's **Versions** line, which the person confirms in step 8. Send the versions as `productVersionIds`; do not use `useCurrentVersion`.
 - If the same content applies to two products, it becomes two uploads, one per product.
 - Optionally call `list_folders` and propose a folder when an obvious one exists. Never invent one.
 
@@ -78,7 +78,7 @@ Show the draft to the person and revise it until they are happy before you build
 
 ### 6. Check for sensitive data
 
-Before building the file, scan the text and describe every image you include. The criteria depend on the audience and are in [references/audiences.md](references/audiences.md#sensitive-data). Warn about each finding, say where it is and suggest a fix (remove it, replace it with a fictitious example, or move it to the internal document). The person decides.
+Before building the file, scan the text and describe every image you include. The criteria depend on the audience and are in [references/audiences.md](references/audiences.md#sensitive-data). Show the findings as their own short block, separate from the rest of your reply and not as a table inside it: one line per finding with what it is, where it is and the fix you suggest (remove it, replace it with a fictitious example, or move it to the internal document). The person decides.
 
 Explain it accurately: the server also checks every upload, and any finding holds the document for review even when the person can publish. Cleaning it now saves a review round. Nothing is rejected automatically.
 
@@ -86,7 +86,7 @@ Explain it accurately: the server also checks every upload, and any finding hold
 
 - Without images: a single `.md` file.
 - With images: a `.zip` with exactly one `.md` at the root of the zip plus an `images/` folder. Images are referenced as `![short description](images/name.png)` at the exact place they belong. Images are never sent separately, and images referenced from a loose `.md` are not processed.
-- File names: lowercase, no spaces, no accents or ñ, words separated by hyphens. The `.md` and the `.zip` share a name that includes the product and the version, for example `facturacion-preguntas-frecuentes-v3-0.zip`.
+- File names: lowercase, no spaces, no accents or ñ, words separated by hyphens. The `.md` and the `.zip` share a name that includes the product and the version it applies from, for example `facturacion-preguntas-frecuentes-v3-0.zip`.
 
 Build the zip with Python's `zipfile` module or `zip -r` run from inside the bundle folder, so the `.md` ends up at the root. Then check the file against the values from `get_authoring_guide`:
 - The file is under the maximum size.
@@ -105,24 +105,25 @@ There is no dry-run tool. Before calling `request_upload`, show the person, for 
 File:            <filename> (<size>)
 Title:           <H1>
 Product:         <name>
-Versions:        <list, or "current version">
+Versions:        <every chosen version, by name>
 Audience:        customer | internal
 After upload:    goes live if the check is clean | waits for review
 Folder:          <path or none>
 Replaces:        <title of superseded document or none>
 Test questions:  <3 to 5 questions>
-Warnings:        <sensitive data or file-check warnings, or none>
 ```
 
 Test questions are 3 to 5 distinct questions (check the limits in the guide) that the document should answer, worded as a real customer or staff member would ask them. Minatzig uses them to check retrieval after upload. Propose them yourself and let the person edit them.
 
-Upload only after a clear yes. Upload a split pair as two separate uploads, the customer document first.
+If any sensitive finding is still in the document, list it again below the summary as the same separate block and ask a separate yes for it ("¿Lo subo igual con esto?"), apart from the yes to the summary.
+
+Upload only after a clear yes, and a second one for any sensitive finding left. Upload a split pair as two separate uploads, the customer document first.
 
 ### 9. Upload and report the result
 
 Follow [references/upload-flow.md](references/upload-flow.md): `request_upload`, then a PUT of the file to the returned URL with exactly the returned headers, then `finalize_upload`, then `get_status` until the state stops changing.
 
-Report it in plain words: the state, any `reviewReasons`, `sensitiveFindings` (kind and count only, since the value is never returned), how each test question ranked, any `failedImageCount`, any `failureCode` with its fix, and the `dashboardUrl`. If a test question failed or ranked low, suggest a concrete change to the document, such as a clearer heading, the customer's wording in the text, or a missing section.
+Report it in plain words: the state, any `reviewReasons`, `sensitiveFindings` (each one's category, masked sample and where it is; the value itself is never returned), any `checkLimits`, the `decision` once a reviewer approved or rejected it, how each test question ranked, any `failedImageCount`, any `failureCode` with its fix, and the `dashboardUrl`. While it waits for review, `canReviewYourself` (in `finalize_upload` and `get_status`) says who decides it: when it is true, tell the person they can approve it themselves in **Revisión**; when it is false, tell them someone else at the company will review it. If a test question failed or ranked low, suggest a concrete change to the document, such as a clearer heading, the customer's wording in the text, or a missing section.
 
 ## Gotchas
 

@@ -1,5 +1,7 @@
 # Minatzig plugin for Claude Code
 
+> **Maintainers:** on every release, bump `version` in `plugins/minatzig-docs/.claude-plugin/plugin.json` and `X-Minatzig-Plugin-Version` in `plugins/minatzig-docs/.mcp.json` together, and add the release to [CHANGELOG.md](CHANGELOG.md).
+
 This plugin helps you write documentation for your Minatzig knowledge base and upload it from Claude Code.
 It connects Claude Code to Minatzig and adds a skill that writes, restructures and splits documents for customers or for your team.
 Before anything is uploaded, Claude shows you a summary and waits for your yes.

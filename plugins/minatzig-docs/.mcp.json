@@ -2,7 +2,10 @@
   "mcpServers": {
     "minatzig": {
       "type": "http",
-      "url": "https://api-preview.minatzig.com/mcp"
+      "url": "https://api-preview.minatzig.com/mcp",
+      "headers": {
+        "X-Minatzig-Plugin-Version": "0.3.2"
+      }
     }
   }
 }

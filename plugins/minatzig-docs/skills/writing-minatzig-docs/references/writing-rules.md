@@ -4,6 +4,7 @@
 - Why these rules
 - Structure
 - Sections that stand alone
+- How to reach every screen and button
 - Wording
 - Images
 - Tables
@@ -26,6 +27,21 @@ Minatzig splits each document into chunks by its headings. Each chunk is summari
 - Name the product (and the module or screen) in each section, not only in the title.
 - When a procedure depends on another, name it: "Antes de esto, complete el alta de cliente". Never "as above", "see previous section" or "in the other document".
 - Repeat a key condition rather than relying on an earlier section, for example "Esto solo está disponible en el plan Pro".
+
+## How to reach every screen and button
+
+Every interface element a section mentions needs the path to reach it, in that same section, from a starting point everyone knows (the home screen, the main menu, or right after signing in).
+
+- Write the path with `>` between steps and each label in bold: `**Configuración** > **Usuarios** > **Invitar usuario**`.
+- Say what kind of element each step is when it helps: "the **Usuarios** tab", "the **⋮** menu at the top right of the order", "the **Exportar** button below the table".
+- State any condition for the element to appear: role or permission, plan, product version or trim, a setting that must be on, or a state ("only for confirmed orders").
+- If the product has more than one way to get there (web and mobile app, for example), give the path for each one, or say which one the section covers.
+
+| Instead of | Write |
+|---|---|
+| Press **Exportar**. | In **Reportes** > **Ventas**, press the **Exportar** button below the table. |
+| Turn on **Modo avanzado**. | Go to **Configuración** > **General** and turn on **Modo avanzado**. Only administrators see this option. |
+| Open the order and choose **Reembolsar**. | Go to **Pedidos**, open the order, and in the **⋮** menu at the top right choose **Reembolsar**. Only orders paid by card can be refunded. |
 
 ## Wording
 

@@ -1,6 +1,6 @@
 {
   "name": "minatzig-docs",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Write, split by audience and upload knowledge-base documentation to Minatzig through the Minatzig MCP.",
   "author": { "name": "Minatzig" }
 }
